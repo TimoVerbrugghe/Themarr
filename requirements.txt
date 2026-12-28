@@ -5,7 +5,7 @@ Werkzeug==3.1.9
 yt-dlp==2026.12.12
 gunicorn==27.0.1
 mutagen==1.48.1
-mcp==2.3.0
-httpx2==2.18.1
-starlette==1.10.0
+mcp==2.4.1
+httpx2==2.18.2
+starlette==1.11.2
 uvicorn==0.58.0
