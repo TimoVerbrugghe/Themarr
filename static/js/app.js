@@ -901,7 +901,7 @@ function createGetThemeButton(item, view) {
   }
 
   const tdbImg = document.createElement('img');
-  tdbImg.src = 'https://app.lizardbyte.dev/ThemerrDB/assets/img/navbar-avatar.png';
+  tdbImg.src = 'https://themerr.lizardbyte.dev/ThemerrDB/assets/img/navbar-avatar.png';
   tdbImg.alt = '';
   tdbImg.className = 'get-theme-indicator' + (item.has_themerrdb_theme ? '' : ' unavailable');
   tdbImg.title = item.has_themerrdb_theme ? 'ThemerrDB theme available' : 'No ThemerrDB theme';
