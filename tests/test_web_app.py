@@ -755,6 +755,7 @@ class TestSecurityHeaders:
 
         img_src_sources = directives.get('img-src', [])
         assert any(source == 'https://i.ytimg.com' for source in img_src_sources)
+        assert any(source == 'https://themerr.lizardbyte.dev' for source in img_src_sources)
 
     def test_security_headers_on_html_response(self, app):
         with app.test_client() as c:

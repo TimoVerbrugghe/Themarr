@@ -11,7 +11,7 @@ from app.external_ids import extract_external_ids, extract_jellyfin_external_ids
 
 logger = logging.getLogger(__name__)
 
-THEMERRDB_API_BASE = 'https://app.lizardbyte.dev/ThemerrDB'
+THEMERRDB_API_BASE = 'https://themerr.lizardbyte.dev/ThemerrDB'
 THEMERRDB_CACHE_TTL = 24 * 3600  # 24 hours
 _EXTERNAL_ID_RE = re.compile(r'^[A-Za-z0-9_\-]{1,64}$')
 

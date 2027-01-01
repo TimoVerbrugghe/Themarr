@@ -1,10 +1,30 @@
 """Tests for app/themerrdb_service.py — ThemerrDB queries, caching, and cache key collision."""
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from tests.helpers import make_mock_show
 
 
 class TestThemerrDB:
+    @pytest.mark.parametrize(('item_type', 'database', 'external_id'), [
+        ('movies', 'themoviedb', '603'),
+        ('tv_shows', 'imdb', 'tt1234567'),
+    ])
+    def test_query_themerrdb_uses_current_host(self, item_type, database, external_id):
+        from app import themerrdb_service
+
+        mock_response = MagicMock(status_code=200)
+        mock_response.json.return_value = {'youtube_theme_url': 'https://youtube.com/watch?v=test'}
+        with patch('app.themerrdb_service.http_requests.get', return_value=mock_response) as mock_get:
+            result = themerrdb_service.query_themerrdb(item_type, database, external_id)
+
+        assert result == mock_response.json.return_value
+        mock_get.assert_called_once_with(
+            f'https://themerr.lizardbyte.dev/ThemerrDB/{item_type}/{database}/{external_id}.json',
+            timeout=10,
+        )
+
     def test_query_themerrdb_caches_not_found_results(self):
         from app import web_app
         from app import themerrdb_service
